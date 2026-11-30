@@ -69,7 +69,7 @@ Config keys:
 
 | Key | Meaning |
 |---|---|
-| `key` | The public `phc_` project key. Washiiba has its own project; the other two share 160291. |
+| `key` | The public `phc_` project key. One PostHog project per site since 2026-11-30: theaudacity.io = 160291, miketineo.com = 375196 (flydirectfrom.com = 375197, not on this module). Washiiba will get its own when it goes live. Events before the split stay in 160291. |
 | `product` | `theaudacity` \| `miketineo` \| `washiiba`. Registered as both `product` and `app`. |
 | `release_id` | `'__RELEASE_ID__'` in source, stamped in CI. |
 | `consent.read` | Returns `true` / `false` / `null` (undecided). |
@@ -107,7 +107,7 @@ analytics; a later decline calls `opt_out_capturing()` and drops back to
 cookieless. The site's own banner and `read()` adapter stay as they are.
 
 It needs the PostHog project setting "cookieless server hash mode" (project
-160291: on since 2026-11-16), or PostHog discards the cookieless events.
+160291: on since 2026-11-16; 375196: on since 2026-11-30), or PostHog discards the cookieless events.
 
 Why: on 2026-11-16 consent-gated loading had left theaudacity.io and
 miketineo.com with near-zero events while Cloudflare showed steady traffic. Most
